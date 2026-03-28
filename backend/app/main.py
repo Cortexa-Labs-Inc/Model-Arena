@@ -5,24 +5,19 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.config import settings
 from app.database import engine
+from app.limiter import limiter  # noqa: F401 — re-exported for legacy imports
 from app.models import *  # noqa: F401,F403
 from app.routers import auth, attacks, evaluations, leaderboard, models
 from app.routers import ws as ws_router
 from app.utils.broadcaster import redis_listener
 
 logger = logging.getLogger(__name__)
-
-
-# ── Rate limiter (shared across routers via app.state) ───────────────────────
-
-limiter = Limiter(key_func=get_remote_address, default_limits=["200/minute"])
 
 
 # ── Security headers middleware ───────────────────────────────────────────────

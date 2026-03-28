@@ -3,7 +3,7 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.main import limiter
+from app.limiter import limiter
 from app.schemas.user import Token, UserOut, UserRegister
 from app.services.auth_service import AuthService
 
