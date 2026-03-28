@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import "katex/dist/katex.min.css";
 import { Providers } from "./providers";
 import { Nav } from "@/components/Nav";
 
