@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ─── Light, warm palette (Anthropic / WorldLabs inspired) ─── */
+    --bg:          #f7f5f0;   /* warm off-white */
+    --bg-card:     #efece4;   /* cream cards */
+    --bg-surface:  #e8e4d9;   /* inputs, subtle surfaces */
+    --border:      #ddd9ce;   /* warm gray border */
+    --border-muted:#e8e4d9;   /* very subtle border */
+
+    --text:        #0e0e0b;   /* near-black with warmth */
+    --text-2:      #4a4a42;   /* secondary text */
+    --text-3:      #8a8a7e;   /* muted text */
+
+    --accent:      #2e26cc;   /* deep indigo — CTAs, links */
+    --accent-bg:   #eeeeff;   /* indigo tint background */
+    --accent-text: #1e1892;   /* darker indigo for text on light */
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: rgba(46, 38, 204, 0.15);
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d0ccbf; border-radius: 99px; }
+}
+
+@layer components {
+  /* ─── Buttons ──────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium
+           transition-all duration-150 select-none px-5 py-2.5
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    outline: none;
+  }
+
+  /* WorldLabs-style: black filled button */
+  .btn-primary {
+    @apply btn bg-[#0e0e0b] text-white hover:bg-[#2a2a24];
+  }
+
+  /* Ghost with warm border */
+  .btn-secondary {
+    @apply btn text-[var(--text)] bg-transparent;
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover {
+    background: var(--bg-card);
+    border-color: #c8c4b8;
+  }
+
+  .btn-ghost {
+    @apply btn text-[var(--text-2)] bg-transparent hover:text-[var(--text)];
+  }
+  .btn-ghost:hover { background: var(--bg-card); }
+
+  /* ─── Cards ────────────────────────────────────────── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+  }
+
+  .card-hover {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+    cursor: pointer;
+  }
+  .card-hover:hover {
+    border-color: #c5c0b2;
+    box-shadow: 0 4px 20px rgba(14,14,11,0.08);
+    transform: translateY(-1px);
+  }
+
+  /* ─── Inputs ───────────────────────────────────────── */
+  .input {
+    @apply w-full rounded-xl text-sm placeholder-[var(--text-3)];
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 0.625rem 0.875rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(46, 38, 204, 0.1);
+  }
+
+  /* ─── Badges ───────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .badge-sm {
+    @apply inline-flex items-center rounded-full px-2 py-px text-[11px] font-medium;
+  }
+
+  /* ─── Section label ────────────────────────────────── */
+  .section-label {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest;
+    color: var(--text-3);
+  }
+
+  .divider { border-top: 1px solid var(--border); }
+}
+
+@layer utilities {
+  /* Elegant serif gradient headline */
+  .text-gradient {
+    background: linear-gradient(135deg, #0e0e0b 30%, #2e26cc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Subtle background tint for accent sections */
+  .bg-accent-tint { background-color: var(--accent-bg); }
+}
