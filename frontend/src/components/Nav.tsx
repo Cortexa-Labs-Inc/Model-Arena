@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/leaderboard", label: "Leaderboard" },
   { href: "/attacks", label: "Attacks" },
   { href: "/models", label: "Models" },
+  { href: "/docs", label: "Docs" },
 ];
 
 function UserMenu({ username, onLogout }: { username: string; onLogout: () => void }) {
