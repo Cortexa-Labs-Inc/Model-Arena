@@ -211,14 +211,14 @@ Typical review time: **24–48 hours**.
 
 ### Reporting bugs
 
-Open a [GitHub Issue](https://github.com/your-org/model-arena/issues/new?template=bug_report.md) with:
+Open a [GitHub Issue](https://github.com/Cortexa-Labs-Inc/Model-Arena/issues/new?template=bug_report.md) with:
 - What you expected
 - What actually happened
 - Steps to reproduce
 
 ### Feature requests
 
-Open a [GitHub Discussion](https://github.com/your-org/model-arena/discussions) tagged as "Idea".
+Open a [GitHub Discussion](https://github.com/Cortexa-Labs-Inc/Model-Arena/discussions) tagged as "Idea".
 
 ### Frontend / Backend improvements
 
@@ -228,3 +228,17 @@ Open a [GitHub Discussion](https://github.com/your-org/model-arena/discussions) 
 4. Open a PR against `main`
 
 Thank you for contributing to open AI safety research!
+
+---
+
+## Roles and Governance
+
+Model Arena uses a structured governance model. See [GOVERNANCE.md](GOVERNANCE.md) for full details.
+
+| Role | Who | Responsibilities |
+|------|-----|-----------------|
+| **Owner** | @shreyasmav | Project direction, access control, final decisions |
+| **Maintainer** | @Charanarravindaa | Required reviewer on all PRs, issue triage, releases |
+| **Contributor** | You! | Submit PRs, report bugs, propose attacks |
+
+All PRs require the maintainer's approval before merging. See GOVERNANCE.md for the full decision process.
