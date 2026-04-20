@@ -4,7 +4,7 @@
 
 Submit your model. Survive FGSM, PGD, prompt injection, jailbreaks, and 15+ more industry-standard attacks. Climb the public leaderboard. Contribute new attacks via GitHub PR.
 
-[Live Site](https://modelarena.ai) · [Leaderboard](https://modelarena.ai/leaderboard) · [Attacks](https://modelarena.ai/attacks) · [Contributing](#contributing)
+ [Leaderboard](https://modelarena.ai/leaderboard) · [Attacks](https://modelarena.ai/attacks) · [Contributing](#contributing)
 
 ---
 
